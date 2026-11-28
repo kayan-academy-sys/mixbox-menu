@@ -72,12 +72,14 @@ h+='<div class="mb-modes"><button type="button" class="'+(mode==='delivery'?'on'
 h+='<label class="mb-field">الاسم (اختياري)<input type="text" id="f_name" value="'+esc(F.name)+'" oninput="dirty()"></label>';
 if(mode==='delivery')h+='<label class="mb-field">العنوان بالتفصيل<textarea rows="2" id="f_address" oninput="dirty()">'+esc(F.address)+'</textarea></label>';
 h+='<label class="mb-field">ملاحظات (اختياري)<textarea rows="2" id="f_notes" oninput="dirty()">'+esc(F.notes)+'</textarea></label>';
-if(!confirming){h+='<button type="button" class="mb-cta" '+(needAddr?'disabled ':'')+'onclick="confirming=true;render()">تأكيد الطلب</button>'+(needAddr?'<p class="mb-hint">اكتب العنوان عشان نكمل.</p>':'')}
-else{var m=msg(L,total);h+='<div class="mb-confirm"><pre class="mb-msg">'+esc(m)+'</pre><a class="mb-cta mb-wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent(m)+'">ارسل الطلب على الواتساب</a><p class="mb-hint">هيفتح الواتساب والرسالة جاهزة. دوس إرسال عشان الطلب يوصل.</p><button type="button" class="mb-back" onclick="confirming=false;render()">تعديل الطلب</button></div>'}}
+if(!confirming){h+='<button type="button" class="mb-cta" id="mbConfirm" '+(needAddr?'disabled ':'')+'onclick="sendOrder()">تأكيد الطلب</button><p class="mb-hint" id="mbAddrHint"'+(needAddr?'':' style="display:none"')+'>اكتب العنوان عشان نكمل.</p><p class="mb-hint" id="mbGoHint"'+(needAddr?' style="display:none"':'')+'>دوس تأكيد الطلب وهيفتح الواتساب والطلب مكتوب جاهز.</p>'}
+else{var m=msg(L,total);var u='https://wa.me/'+WA+'?text='+encodeURIComponent(m);h+='<div class="mb-confirm"><pre class="mb-msg">'+esc(m)+'</pre><a class="mb-cta mb-wa" href="'+u+'">افتح الواتساب</a><p class="mb-hint">لو الواتساب مفتحش، دوس الزرار اللي فوق. وبعدها دوس إرسال عشان الطلب يوصل.</p><button type="button" class="mb-back" onclick="confirming=false;render()">تعديل الطلب</button></div>'}}
 h+='</section><footer class="mb-foot"><p>للطلب والاستفسار</p><div class="mb-phones"><a href="tel:+201100119078" dir="ltr">01100119078</a></div></footer>';
 var y=window.pageYOffset;document.getElementById('app').innerHTML=h;window.scrollTo(0,y)}
 function chg(id,d){confirming=false;qty[id]=Math.max(0,(qty[id]||0)+d);render()}
 function setMode(m){mode=m;confirming=false;render()}
-function dirty(){confirming=false}
+function sendOrder(){save();var L=lines(),total=0;L.forEach(function(l){total+=l.item.price*l.q});if(!L.length)return;if(mode==='delivery'&&F.address.trim()===''){confirming=false;render();return}
+var m=msg(L,total);confirming=true;render();var u='https://wa.me/'+WA+'?text='+encodeURIComponent(m);window.__waUrl=u;setTimeout(function(){window.location.href=u},60)}
+function dirty(){confirming=false;save();var b=document.getElementById('mbConfirm');if(b){var bad=mode==='delivery'&&F.address.trim()==='';b.disabled=bad;var h1=document.getElementById('mbAddrHint');if(h1)h1.style.display=bad?'':'none';var h2=document.getElementById('mbGoHint');if(h2)h2.style.display=bad?'none':''}}
 render();
 </script></body></html>
