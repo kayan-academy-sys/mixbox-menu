@@ -74,7 +74,7 @@ if(mode==='delivery')h+='<label class="mb-field">العنوان بالتفصيل
 h+='<label class="mb-field">ملاحظات (اختياري)<textarea rows="2" id="f_notes" oninput="dirty()">'+esc(F.notes)+'</textarea></label>';
 if(!confirming){h+='<button type="button" class="mb-cta" '+(needAddr?'disabled ':'')+'onclick="confirming=true;render()">تأكيد الطلب</button>'+(needAddr?'<p class="mb-hint">اكتب العنوان عشان نكمل.</p>':'')}
 else{var m=msg(L,total);h+='<div class="mb-confirm"><pre class="mb-msg">'+esc(m)+'</pre><a class="mb-cta mb-wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent(m)+'">ارسل الطلب على الواتساب</a><p class="mb-hint">هيفتح الواتساب والرسالة جاهزة. دوس إرسال عشان الطلب يوصل.</p><button type="button" class="mb-back" onclick="confirming=false;render()">تعديل الطلب</button></div>'}}
-h+='</section><footer class="mb-foot"><p>للطلب والاستفسار</p><div class="mb-phones"><a href="tel:+201281983444" dir="ltr">01281983444</a><a href="tel:+201100119078" dir="ltr">01100119078</a></div></footer>';
+h+='</section><footer class="mb-foot"><p>للطلب والاستفسار</p><div class="mb-phones"><a href="tel:+201100119078" dir="ltr">01100119078</a></div></footer>';
 var y=window.pageYOffset;document.getElementById('app').innerHTML=h;window.scrollTo(0,y)}
 function chg(id,d){confirming=false;qty[id]=Math.max(0,(qty[id]||0)+d);render()}
 function setMode(m){mode=m;confirming=false;render()}
